@@ -175,7 +175,7 @@ client.on("messageCreate", async (msg) => {
 
   try {
     switch (cmd) {
-      case "/afk": {
+      case "\afk": {
         // /afk <channelId>  | tanpa argumen = ikut channel tempat kamu berada
         const given = arg.match(/\d{15,20}/)?.[0];
         const channelId = given ?? voiceChannelIdOf(msg.author.id) ?? AFK_CHANNEL_ID;
@@ -189,7 +189,7 @@ client.on("messageCreate", async (msg) => {
         break;
       }
 
-      case "/watch": {
+      case "\watch": {
         const userId = arg.match(/\d{15,20}/)?.[0];
         if (!userId) return msg.reply("Pakai: `/watch <ID user>` (orang itu harus sedang Go Live di voice).");
         await startWatching(userId);
@@ -202,12 +202,12 @@ client.on("messageCreate", async (msg) => {
         await msg.reply("👋 Berhenti menonton. Bot tetap di voice (`/leave` untuk keluar).");
         break;
 
-      case "/leave":
+      case "\leave":
         await leaveVoice();
         await msg.reply("👋 Keluar dari voice dan berhenti AFK.");
         break;
 
-      case "/status": {
+      case "\status": {
         const here = myVoiceChannelId();
         const ch = here ? client.channels.cache.get(here) : null;
         await msg.reply(
@@ -216,7 +216,7 @@ client.on("messageCreate", async (msg) => {
         break;
       }
 
-      case "/debug": {
+      case "\debug": {
         if (!conn) return msg.reply("Belum ada voice connection. Jalankan `/afk` dulu.");
         const names = methodsOf(conn).join(", ");
         await msg.reply(`Method/properti voice connection:\n${names}`.slice(0, 1900));
